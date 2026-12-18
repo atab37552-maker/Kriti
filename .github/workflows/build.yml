@@ -19,6 +19,7 @@ jobs:
         run: |
           unzip -q "KritiAI (1).zip" -d work
           cd work/KritiAI
+          sed -i 's/^ fun setStatus(s: String) {/ @JvmName("updateStatus")\n fun setStatus(s: String) {/' app/src/main/java/com/kriti/ai/Core.kt
           gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
